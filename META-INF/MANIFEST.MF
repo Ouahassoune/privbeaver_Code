@@ -1,0 +1,25 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: DBeaver Privacy SQL Extension
+Bundle-SymbolicName: org.jkiss.dbeaver.ext.privacy;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: Privacy SQL Team
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Require-Bundle: org.eclipse.core.runtime,
+ org.eclipse.ui,
+ org.eclipse.swt,
+ org.jkiss.dbeaver.model,
+ org.jkiss.dbeaver.ui,
+ org.jkiss.dbeaver.ui.editors.sql,
+ org.jkiss.dbeaver.core
+Bundle-ActivationPolicy: lazy
+Bundle-Activator: org.jkiss.dbeaver.ext.privacy.PrivacyPlugin
+Export-Package: org.jkiss.dbeaver.ext.privacy,
+ org.jkiss.dbeaver.ext.privacy.core,
+ org.jkiss.dbeaver.ext.privacy.tools,
+ org.jkiss.dbeaver.ext.privacy.ui,
+ org.jkiss.dbeaver.ext.privacy.python
+Bundle-ClassPath: .,
+ lib/gson-2.8.9.jar,
+ lib/commons-compress-1.26.0.jar,
+ lib/commons-io-2.15.1.jar

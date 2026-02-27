@@ -1,0 +1,2 @@
+resources/python/*.tar.gz filter=lfs diff=lfs merge=lfs -text
+resources/python/*.zip filter=lfs diff=lfs merge=lfs -text

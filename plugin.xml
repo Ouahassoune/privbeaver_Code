@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   
+   <!-- Privacy Query View -->
+   <extension point="org.eclipse.ui.views">
+      <view
+            id="org.jkiss.dbeaver.ext.privacy.view"
+            name="PrivBeaver"
+            class="org.jkiss.dbeaver.ext.privacy.ui.PrivacyQueryView"
+            category="org.jkiss.dbeaver.core.category"
+            icon="icons/privacy.png">
+      </view>
+   </extension>
+
+   <!-- Command Definition -->
+   <extension point="org.eclipse.ui.commands">
+      <command
+            id="org.jkiss.dbeaver.ext.privacy.openView"
+            name="Open PrivBeaver"
+            description="Open PrivBeaver View">
+      </command>
+      <command
+            id="org.jkiss.dbeaver.ext.privacy.executePrivacy"
+            name="Execute with Privacy"
+            description="Execute SQL query with differential privacy protection">
+      </command>
+   </extension>
+
+   <!-- Command Handlers -->
+   <extension point="org.eclipse.ui.handlers">
+      <!-- Handler to open the view -->
+      <handler
+            commandId="org.jkiss.dbeaver.ext.privacy.openView"
+            class="org.jkiss.dbeaver.ext.privacy.ui.PrivacyQueryHandler">
+      </handler>
+      <!-- Handler for execute privacy query -->
+      <handler
+            commandId="org.jkiss.dbeaver.ext.privacy.executePrivacy"
+            class="org.jkiss.dbeaver.ext.privacy.ui.PrivacyQueryHandler">
+      </handler>
+   </extension>
+
+   <!-- Menu Contributions -->
+   <extension point="org.eclipse.ui.menus">
+
+      <!-- Main Window Menu -->
+      <menuContribution 
+            locationURI="menu:window?after=showView">
+         <command
+               commandId="org.jkiss.dbeaver.ext.privacy.openView"
+               label="PrivBeaver"
+               icon="icons/privacy.png"
+               style="push"
+               tooltip="Open PrivBeaver">
+         </command>
+      </menuContribution>
+
+      <!-- SQL Editor Context Menu -->
+      <menuContribution
+            locationURI="popup:org.jkiss.dbeaver.ui.editors.sql.context?after=additions">
+         <command
+               commandId="org.jkiss.dbeaver.ext.privacy.executePrivacy"
+               label="Execute with Privacy"
+               icon="icons/privacy.png"
+               style="push"
+               tooltip="Execute query with differential privacy">
+         </command>
+      </menuContribution>
+
+      <!-- SQL Editor Toolbar -->
+      <menuContribution
+            locationURI="toolbar:org.jkiss.dbeaver.ui.editors.sql.toolbar?after=additions">
+         <command
+               commandId="org.jkiss.dbeaver.ext.privacy.executePrivacy"
+               icon="icons/privacy.png"
+               label="Privacy"
+               style="push"
+               tooltip="Execute with differential privacy">
+         </command>
+      </menuContribution>
+
+      <!-- Database Navigator Context Menu -->
+      <menuContribution
+            locationURI="popup:org.jkiss.dbeaver.core.navigator?after=additions">
+         <command
+               commandId="org.jkiss.dbeaver.ext.privacy.openView"
+               label="PrivBeaver"
+               icon="icons/privacy.png"
+               style="push">
+         </command>
+      </menuContribution>
+
+   </extension>
+
+   <!-- Perspective Extension (Show view in Window > Show View menu) -->
+   <extension point="org.eclipse.ui.perspectiveExtensions">
+      <perspectiveExtension targetID="org.jkiss.dbeaver.core.perspective">
+         <view
+               id="org.jkiss.dbeaver.ext.privacy.view"
+               relationship="stack"
+               relative="org.eclipse.ui.views.PropertySheet"
+               visible="false">
+         </view>
+      </perspectiveExtension>
+   </extension>
+
+</plugin>
